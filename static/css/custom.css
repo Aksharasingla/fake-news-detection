@@ -1,0 +1,187 @@
+/* ---------- NAVBAR / OFFCANVAS FIXES (REPLACE PREVIOUS NAV RULES) ---------- */
+
+/* keep offcanvas hidden on desktop and active on mobile */
+@media (min-width: 769px) {
+  #colorlib-offcanvas { display: none !important; }
+  .js-colorlib-nav-toggle { display: none !important; }
+}
+@media (max-width: 768px) {
+  .colorlib-nav { display: none !important; } /* use offcanvas on mobile */
+  #colorlib-offcanvas { display: block !important; }
+  .js-colorlib-nav-toggle { display: block !important; }
+}
+
+/* Make the top menu container use flex so logo stays left and menu right */
+.colorlib-nav .top-menu .container > .row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+
+/* Ensure logo column doesn't consume too much space */
+.colorlib-nav .col-md-2 {
+  flex: 0 0 auto !important;
+  max-width: 200px !important; /* adjust if your logo is wider */
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Make menu column flexible and right aligned */
+.colorlib-nav .col-md-10 {
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Horizontal menu: use flex, prevent wrap and overflow */
+.colorlib-nav .menu-1 {
+  display: block;
+  text-align: right !important;
+  width: 100% !important;
+}
+
+.colorlib-nav .menu-1 ul {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;                /* reduce gap so items fit */
+  padding: 0 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;      /* don't wrap items to next line */
+  overflow: hidden !important;         /* keep items inside container */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* make each item inline and prevent overflowing text */
+.colorlib-nav .menu-1 ul li {
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  max-width: 180px !important;         /* prevent huge items from breaking layout */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;  /* if item too long, show ... */
+}
+
+/* make menu links readable but compact */
+.colorlib-nav .menu-1 ul li a {
+  display: inline-block;
+  padding: 6px 8px !important;
+  font-size: 0.95rem !important;       /* slightly smaller to fit more items */
+  line-height: 1 !important;
+}
+
+/* remove conflicting floats from previous rules (ensure flex takes precedence) */
+.colorlib-nav .col-md-2,
+.colorlib-nav .col-md-10,
+.colorlib-nav .menu-1,
+.colorlib-nav .menu-1 ul li {
+  float: none !important;
+}
+
+/* small screens: revert to original stacked layout for offcanvas UX */
+@media (max-width: 768px) {
+  .colorlib-nav .top-menu .container > .row { display: block !important; }
+  .colorlib-nav { display: none !important; } /* offcanvas will be used */
+  .colorlib-nav .menu-1 ul { display: block !important; white-space: normal !important; overflow: visible !important; gap: 0 !important; }
+  .colorlib-nav .menu-1 ul li { display: block !important; max-width: none !important; text-overflow: clip !important; }
+}
+
+/* NAVBAR: corrected layout & spacing */
+.colorlib-nav .top-menu .container > .row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+/* logo column keeps natural width */
+.colorlib-nav .col-md-2 {
+  flex: 0 0 auto !important;
+  max-width: 220px !important; /* increase if your logo text is wider */
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* menu column takes remaining space */
+.colorlib-nav .col-md-10 {
+  flex: 1 1 auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  min-width: 0; /* enables flex children to shrink without overflow */
+}
+
+/* horizontal menu: allow items to use available width */
+.colorlib-nav .menu-1 ul {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* allow items to shrink gracefully; show ellipsis only if extremely long */
+.colorlib-nav .menu-1 ul li {
+  display: inline-flex !important;
+  align-items: center !important;
+  max-width: 240px !important; /* allow longer link text but limit */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* link padding and readable size */
+.colorlib-nav .menu-1 ul li a {
+  display: inline-block;
+  padding: 8px 10px !important;
+  font-size: 0.98rem !important;
+}
+
+/* hide offcanvas/toggle on desktop (keep mobile offcanvas) */
+@media (min-width: 769px) {
+  #colorlib-offcanvas, .js-colorlib-nav-toggle { display: none !important; }
+}
+@media (max-width: 768px) {
+  .colorlib-nav { display: none !important; } /* mobile uses offcanvas */
+  #colorlib-offcanvas { display: block !important; }
+  .js-colorlib-nav-toggle { display: block !important; }
+  .colorlib-nav .top-menu .container > .row { display: block !important; }
+  .colorlib-nav .menu-1 ul { display: block !important; white-space: normal !important; overflow: visible !important; gap: 0 !important; }
+  .colorlib-nav .menu-1 ul li { display: block !important; max-width: none !important; text-overflow: clip !important; }
+}
+
+/* --- NAVBAR TEXT STYLE IMPROVEMENTS --- */
+
+.colorlib-nav .menu-1 ul li a {
+  font-size: 1.12rem !important;   /* bigger */
+  font-weight: 700 !important;      /* bolder */
+  color: #000 !important;           /* black text */
+  padding: 10px 12px !important;    /* slightly larger click area */
+  text-transform: none !important;  /* keep natural text casing */
+}
+
+/* On hover: bold + darker effect */
+.colorlib-nav .menu-1 ul li a:hover {
+  color: #111 !important;
+  text-decoration: none !important;
+}
+
+/* --- TEXTAREA FIX: dark background + light text --- */
+.form-control#original_text,
+textarea.form-control {
+  background: rgba(0,0,0,0.35) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  border-radius: 8px !important;
+}
+
+.form-control#original_text::placeholder {
+  color: #cfcfcf !important;
+}
